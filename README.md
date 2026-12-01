@@ -247,7 +247,9 @@ This repository contains two fully-working example apps:
 
 Both examples use React Native 0.88 (the Expo example is on Expo SDK 58), which requires **Node 22.13 or later**.
 
-You can run either example directly from the repository **root** using the convenience scripts below:
+Each example depends on the published `@scribeup/react-native-scribeup` package, so you can run one on its own: `npm install` in its folder, then build it like any React Native or Expo app.
+
+To run an example against the SDK code in this repository instead, use the convenience scripts below from the repository **root**:
 
 ```bash
 # ---------------------------
@@ -273,7 +275,7 @@ npm run expo -- --android
 
 The first execution may take a while – the scripts:
 1. Build a local tarball of the SDK.
-2. Install it in the corresponding example app.
+2. Install it in the corresponding example app, in place of the published package (the example's `package.json` is not changed).
 3. Install all native dependencies (including CocoaPods on iOS).
 4. Start the Metro bundler and launch the app on the chosen simulator / emulator.
 

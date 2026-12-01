@@ -4,6 +4,16 @@ All notable changes to the ScribeUp React Native SDK are documented here, organi
 
 ---
 
+## [0.9.0](https://www.npmjs.com/package/@scribeup/react-native-scribeup/v/0.9.0)
+
+### Changed
+- Updated the native Android SDK ([`io.scribeup:scribeupsdk`](https://github.com/ScribeUp/scribeup-sdk-android)) from 0.14.3 to 0.15.0.
+
+### Fixed
+- Android: in release builds minified with R8, opening `<ScribeUp>` crashed with "Invalid TypeToken; must specify type parameters". This affects Expo apps with `android.enableMinifyInReleaseBuilds=true` and bare apps with `enableProguardInReleaseBuilds = true`. The native SDK now includes the required R8 rules.
+
+---
+
 ## [0.8.0](https://www.npmjs.com/package/@scribeup/react-native-scribeup/v/0.8.0)
 
 ### Removed

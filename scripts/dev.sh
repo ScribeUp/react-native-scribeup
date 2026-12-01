@@ -34,22 +34,15 @@ fi
 
 npm pack
 
-# Update package.json files in example projects to reference the new tarball
-echo "Updating package.json files to reference tarball: $TARBALL"
-
-# Update example/package.json
-if [ -f "example/package.json" ]; then
-  echo "Updating example/package.json..."
-  # Use sed to replace the tarball reference
-  sed -i.bak "s|file:../scribeup-react-native-scribeup-[0-9.]*\.tgz|file:../$TARBALL|g" example/package.json
-  rm example/package.json.bak 2>/dev/null || true
-fi
-
-
 cd example
 rm package-lock.json || true
 rm -rf node_modules
 npm i
+
+# The example depends on the published package. Install the tarball built above
+# over it, without changing package.json, so the app runs this checkout's SDK code.
+echo "Installing local SDK tarball: $TARBALL"
+npm i --no-save "../$TARBALL"
 
 if [ "$PLATFORM" = "ios" ]; then
   echo "Starting iOS development server..."

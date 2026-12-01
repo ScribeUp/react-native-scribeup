@@ -9,7 +9,7 @@
     "web": "expo start --web"
   },
   "dependencies": {
-    "@scribeup/react-native-scribeup": "file:../scribeup-react-native-scribeup-0.7.9.tgz",
+    "@scribeup/react-native-scribeup": "^0.9.0",
     "expo": "~58.1.0",
     "expo-linking": "~58.0.17",
     "expo-status-bar": "~58.0.5",

@@ -14,6 +14,10 @@ This directory contains scripts to build and run Android APKs using CLI commands
 3. **Node.js**: Required for React Native bundle generation
 4. **Android Device/Emulator**: Connected device or running emulator
 
+## Which SDK the builds use
+
+The build scripts run `npm install` in the example, so they always build against the published `@scribeup/react-native-scribeup` version in the example's `package.json`, even if a local tarball was installed before. To run an example with this checkout's SDK code, use `npm run dev` or `npm run expo` from the repository root (add `-- --android` for Android), which install a freshly packed local tarball over the published package.
+
 ## Scripts
 
 ## 🔧 React Native Scripts

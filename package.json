@@ -1,6 +1,6 @@
 {
   "name": "@scribeup/react-native-scribeup",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "type": "module",
   "main": "src/index.ts",
   "types": "src/index.ts",
@@ -56,7 +56,7 @@
   },
   "config": {
     "nativeSDKVersions": {
-      "android": "0.14.3",
+      "android": "0.15.0",
       "ios": "0.10.2"
     }
   }
