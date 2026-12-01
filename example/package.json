@@ -11,7 +11,7 @@
   },
   "dependencies": {
     "@react-native/new-app-screen": "0.88.1",
-    "@scribeup/react-native-scribeup": "file:../scribeup-react-native-scribeup-0.7.9.tgz",
+    "@scribeup/react-native-scribeup": "^0.8.0",
     "react": "19.3.0",
     "react-native": "0.88.1",
     "react-native-safe-area-context": "^5.5.2"

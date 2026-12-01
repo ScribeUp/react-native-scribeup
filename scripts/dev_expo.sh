@@ -39,17 +39,6 @@ fi
 
 npm pack
 
-# Update package.json file in example_expo project to reference the new tarball
-echo "Updating package.json file to reference tarball: $TARBALL"
-
-# Update example_expo/package.json
-if [ -f "example_expo/package.json" ]; then
-  echo "Updating example_expo/package.json..."
-  # Use sed to replace the tarball reference
-  sed -i.bak "s|file:../scribeup-react-native-scribeup-[0-9.]*\.tgz|file:../$TARBALL|g" example_expo/package.json
-  rm example_expo/package.json.bak 2>/dev/null || true
-fi
-
 cd example_expo
 rm package-lock.json || true
 rm -rf node_modules
@@ -57,6 +46,11 @@ rm -rf node_modules
 # Install all dependencies to ensure concurrently is available
 echo "Installing all dependencies..."
 npm i
+
+# The example depends on the published package. Install the tarball built above
+# over it, without changing package.json, so the app runs this checkout's SDK code.
+echo "Installing local SDK tarball: $TARBALL"
+npm i --no-save "../$TARBALL"
 
 
 
