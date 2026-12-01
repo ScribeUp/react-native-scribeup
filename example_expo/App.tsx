@@ -12,7 +12,9 @@ import {
 import * as Linking from 'expo-linking';
 import ScribeUp, {
   ScribeUpWidget,
-  ScribeupWidgetViewRef,
+  type ExitError,
+  type JsonObject,
+  type ScribeupWidgetViewRef,
 } from '@scribeup/react-native-scribeup';
 
 const UNIVERSAL_HOST = 'scribeup.io';
@@ -52,12 +54,12 @@ export default function App() {
   }, [openFromLink]);
   // --- end additions ---
 
-  const onExitHandler = (error?: { message?: string; code?: number }, data?) => {
+  const onExitHandler = (error: ExitError | null, data: JsonObject | null) => {
     console.log('onExitHandler', error, data);
     setShowScribeup(false);
   };
 
-  const onEventHandler = (data?) => {
+  const onEventHandler = (data: JsonObject) => {
     console.log('onEventHandler', data);
   };
 
@@ -125,7 +127,7 @@ export default function App() {
 
             {showWidget && (
               <View style={styles.widgetSection}>
-                <View className="widgetControls" style={styles.widgetControls}>
+                <View style={styles.widgetControls}>
                   <Button title="Reload" onPress={handleReloadWidget} />
                 </View>
 

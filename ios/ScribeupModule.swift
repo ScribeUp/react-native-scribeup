@@ -45,7 +45,7 @@ class Scribeup: RCTEventEmitter {
     self.subscriptionListener = listener
 
     DispatchQueue.main.async {
-      guard let rootVC = UIApplication.shared.delegate?.window??.rootViewController else {
+      guard let presenter = self.presentingViewController() else {
         self.rejecter?(String(ErrorCodes.NO_ROOT_VIEW_CONTROLLER), "Cannot find root view controller", nil)
         return
       }
@@ -56,8 +56,22 @@ class Scribeup: RCTEventEmitter {
         listener: self.subscriptionListener
       )
 
-      rootVC.present(subscriptionVC, animated: true)
+      presenter.present(subscriptionVC, animated: true)
     }
+  }
+
+  /// The view controller to present ScribeUp from.
+  ///
+  /// Apps using the scene-based lifecycle (the React Native 0.88+ template, Expo SDK 58+) create
+  /// their window in a `UISceneDelegate`, so `UIApplication.shared.delegate?.window` is nil there.
+  /// `RCTPresentedViewController()` finds the key window across connected scenes and returns the
+  /// top-most presented view controller, which also avoids presenting from a controller that is
+  /// already presenting something else.
+  private func presentingViewController() -> UIViewController? {
+    if let presented = RCTPresentedViewController() {
+      return presented
+    }
+    return UIApplication.shared.delegate?.window??.rootViewController
   }
 
   func sendExitEvent(error: SubscriptionManagerError?, data: [String: Any]?) {

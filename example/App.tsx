@@ -11,7 +11,9 @@ import {
 } from 'react-native';
 import ScribeUp, {
   ScribeUpWidget,
-  ScribeupWidgetViewRef,
+  type ExitError,
+  type JsonObject,
+  type ScribeupWidgetViewRef,
 } from '@scribeup/react-native-scribeup';
 
 export default function App() {
@@ -21,12 +23,12 @@ export default function App() {
   const [showWidget, setShowWidget] = useState(false);
   const widgetRef = useRef<ScribeupWidgetViewRef>(null);
 
-  const onExitHandler = (error?: { message?: string; code?: number }, data?) => {
+  const onExitHandler = (error: ExitError | null, data: JsonObject | null) => {
     console.log('onExitHandler', error, data);
     setShowScribeup(false);
   };
 
-  const onEventHandler = (data?) => {
+  const onEventHandler = (data: JsonObject) => {
     console.log('onEventHandler', data);
   };
 

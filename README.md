@@ -10,16 +10,19 @@ The package is a thin wrapper around the native [iOS](https://github.com/ScribeU
 1. [Installation](#installation)
    1. [Bare React-Native](#bare-react-native)
    2. [Expo Projects](#expo-projects)
+   3. [Android: OAuth Deep Link](#android-oauth-deep-link)
 2. [Quick Start](#quick-start)
 3. [Components](#components)
    1. [ScribeUp (Full Screen)](#scribeup-full-screen)
    2. [ScribeUpWidget (Embeddable)](#scribeupwidget-embeddable)
 4. [API Reference](#api-reference)
-5. [Migration Note (0.3.x → 0.6.0)](#migration-note-03x--060)
-6. [Example Projects](#example-projects)
-7. [Troubleshooting](#troubleshooting)
-8. [Author](#author)
-9. [License](#license)
+5. [Migration Note (0.7.x → 0.8.0)](#migration-note-07x--080)
+6. [Migration Note (0.3.x → 0.6.0)](#migration-note-03x--060)
+7. [Example Projects](#example-projects)
+8. [Troubleshooting](#troubleshooting)
+9. [Release Notes](#release-notes)
+10. [Author](#author)
+11. [License](#license)
 
 ---
 
@@ -42,6 +45,48 @@ expo install @scribeup/react-native-scribeup
 ```
 
 After installing, create a development build (`eas build --profile development`) or a production build. The SDK cannot run in the standard Expo Go client because it contains custom native code.
+
+### Android: OAuth Deep Link
+
+Required since 0.8.0. Some flows open a Chrome Custom Tab for third-party login. When login finishes, the browser returns to your app through `scribeup://{applicationId}/closeSafari`, and the SDK closes the tab and resumes the flow. Your app has to receive that deep link, so add this intent filter to `MainActivity` in `android/app/src/main/AndroidManifest.xml`:
+
+```xml
+<activity
+  android:name=".MainActivity"
+  android:launchMode="singleTask"
+  android:exported="true">
+  <!-- ...your existing intent filters... -->
+  <intent-filter>
+    <action android:name="android.intent.action.VIEW" />
+    <category android:name="android.intent.category.DEFAULT" />
+    <category android:name="android.intent.category.BROWSABLE" />
+    <data android:scheme="scribeup"
+          android:host="${applicationId}"
+          android:path="/closeSafari" />
+  </intent-filter>
+</activity>
+```
+
+No code changes are needed: the library forwards the deep link to the native SDK. Keep `android:launchMode="singleTask"` on `MainActivity` (the React Native template already sets it). Without the intent filter, the Custom Tab stays open after login.
+
+**Expo:** add the filter to `app.json`, using your Android `package` as the host, then run `npx expo prebuild` or rebuild with EAS:
+
+```json
+{
+  "expo": {
+    "android": {
+      "package": "com.yourcompany.yourapp",
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "data": [{ "scheme": "scribeup", "host": "com.yourcompany.yourapp", "path": "/closeSafari" }],
+          "category": ["BROWSABLE", "DEFAULT"]
+        }
+      ]
+    }
+  }
+}
+```
 
 ---
 
@@ -176,6 +221,16 @@ Controls whether the Android back button and back gestures can close the SDK. Wh
 
 ---
 
+## Migration Note (0.7.x → 0.8.0)
+
+- **Android:** add the OAuth deep link intent filter to `MainActivity`. See [Android: OAuth Deep Link](#android-oauth-deep-link).
+- **Android:** `minSdkVersion` is now 23.
+- The native iOS and Android SDKs no longer include Datadog. No action is needed.
+
+See [RELEASES.md](./RELEASES.md) for the full list of changes.
+
+---
+
 ## Migration Note (0.3.x → 0.6.0)
 
 - `onExit` now receives **two parameters**: `(error, data)` instead of a single `data` object.
@@ -188,7 +243,9 @@ Controls whether the Android back button and back gestures can close the SDK. Wh
 This repository contains two fully-working example apps:
 
 * **`example/`** – a bare React-Native app.
-* **`example_expo/`** – an Expo Router app using the dev-client.
+* **`example_expo/`** – an Expo app whose native projects are generated with `expo prebuild`.
+
+Both examples use React Native 0.88 (the Expo example is on Expo SDK 58), which requires **Node 22.13 or later**.
 
 You can run either example directly from the repository **root** using the convenience scripts below:
 
@@ -204,7 +261,7 @@ npm run dev
 npm run dev -- --android
 
 # ---------------------------
-# Expo Router example
+# Expo example
 # ---------------------------
 
 # iOS (default)
@@ -228,7 +285,15 @@ The first execution may take a while – the scripts:
    Make sure you ran `pod install` after installing the package and rebuilt the app.
 2. **Expo Go crashes when opening the manager.**
    Expo Go does not include native code. Use a dev-client or production build.
-3. Still stuck? Reach us at **dev@scribeup.io** or open an issue.
+3. **Android: the browser tab stays open after logging in to a merchant.**
+   Add the intent filter from [Android: OAuth Deep Link](#android-oauth-deep-link) and check that its `host` matches your app's `applicationId`.
+4. Still stuck? Reach us at **dev@scribeup.io** or open an issue.
+
+---
+
+## Release Notes
+
+See [RELEASES.md](./RELEASES.md).
 
 ---
 

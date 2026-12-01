@@ -15,6 +15,7 @@
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "io.scribeup.ExpoScribeUpSDKExample",
+      "appleTeamId": "6JDJWTXWK6",
       "associatedDomains": [
         "applinks:scribeup.io"
       ]
@@ -24,7 +25,6 @@
         "foregroundImage": "./assets/images/adaptive-icon.png",
         "backgroundColor": "#ffffff"
       },
-      "edgeToEdgeEnabled": true,
       "package": "io.scribeup.exposcribeupsdkexample",
       "intentFilters": [
         {
@@ -35,6 +35,20 @@
               "scheme": "https",
               "host": "scribeup.io",
               "pathPrefix": "/example_expo/open"
+            }
+          ],
+          "category": [
+            "BROWSABLE",
+            "DEFAULT"
+          ]
+        },
+        {
+          "action": "VIEW",
+          "data": [
+            {
+              "scheme": "scribeup",
+              "host": "io.scribeup.exposcribeupsdkexample",
+              "path": "/closeSafari"
             }
           ],
           "category": [

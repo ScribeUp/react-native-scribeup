@@ -132,6 +132,8 @@ example/android/build/*
 example/android/.kotlin
 example/android/.kotlin/*
 example/android/app/.*
+# JS bundle written by scripts/build-android.sh
+example/android/app/src/main/assets/index.android.bundle
 
 # Example Expo
 example_expo/ios/Podfile.lock
@@ -151,6 +153,8 @@ example_expo/android/build/*
 example_expo/android/.kotlin
 example_expo/android/.kotlin/*
 example_expo/android/app/.*
+# JS bundle written by scripts/build-expo-android.sh
+example_expo/android/app/src/main/assets/index.android.bundle
 
 # =============================================================================
 # PACKAGE FILES

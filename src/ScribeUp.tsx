@@ -7,7 +7,7 @@ import {
 } from "react-native";
 
 const LINKING_ERROR =
-  `The package 'scribeup-react-native-scribeup' doesn't seem to be linked. Make sure: \n\n` +
+  `The package '@scribeup/react-native-scribeup' doesn't seem to be linked. Make sure: \n\n` +
   Platform.select({
     ios: "- You have run 'pod install'\n",
     default: "",

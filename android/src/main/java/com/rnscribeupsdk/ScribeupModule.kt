@@ -17,11 +17,17 @@ class ScribeupModule(reactContext: ReactApplicationContext) :
   }
 
   private val moduleImpl = ScribeupModuleImpl(reactContext)
+  private val deepLinkForwarder = ScribeupDeepLinkForwarder(reactContext).also { it.register() }
   private var hasExited = false
   private var currentPromise: Promise? = null
 
   override fun getName(): String {
     return NAME
+  }
+
+  override fun invalidate() {
+    deepLinkForwarder.unregister()
+    super.invalidate()
   }
 
   @ReactMethod

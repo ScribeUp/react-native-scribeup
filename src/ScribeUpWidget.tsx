@@ -1,9 +1,10 @@
 import React, { useRef, useImperativeHandle, forwardRef } from 'react';
 import { ViewStyle, UIManager, findNodeHandle, Platform } from 'react-native';
 import { requireNativeComponent } from 'react-native';
+import type { HostComponent } from 'react-native';
 
 const LINKING_ERROR =
-  `The package 'scribeup-react-native-scribeup' doesn't seem to be linked. Make sure: \n\n` +
+  `The package '@scribeup/react-native-scribeup' doesn't seem to be linked. Make sure: \n\n` +
   Platform.select({
     ios: "- You have run 'pod install'\n",
     default: "",
@@ -12,12 +13,21 @@ const LINKING_ERROR =
 
 const ComponentName = 'ScribeupWidgetView';
 
-const ScribeupWidgetViewNative =
+type CommandName = 'reload' | 'loadURL';
+
+// iOS dispatches commands by name and Android by the numeric ID in the view manager
+// config. React Native's types only describe the numeric form, so describe both here.
+const NativeUIManager = UIManager as unknown as {
+  dispatchViewManagerCommand(viewId: number, command: number | string, args: unknown[]): void;
+  getViewManagerConfig(name: string): { Commands: Record<CommandName, number> };
+};
+
+const ScribeupWidgetViewNative: HostComponent<ScribeupWidgetViewProps> =
   UIManager.getViewManagerConfig(ComponentName) != null
     ? requireNativeComponent<ScribeupWidgetViewProps>(ComponentName)
-    : () => {
+    : ((() => {
         throw new Error(LINKING_ERROR);
-      };
+      }) as unknown as HostComponent<ScribeupWidgetViewProps>);
 
 export interface ScribeupWidgetViewProps {
   /**
@@ -59,7 +69,8 @@ export interface ScribeupWidgetViewRef {
  * 
  * @example
  * ```tsx
- * import { ScribeUpWidget } from 'scribeup-react-native-scribeup';
+ * import { useRef } from 'react';
+ * import { ScribeUpWidget, type ScribeupWidgetViewRef } from '@scribeup/react-native-scribeup';
  * 
  * const MyComponent = () => {
  *   const widgetRef = useRef<ScribeupWidgetViewRef>(null);
@@ -81,16 +92,16 @@ export interface ScribeupWidgetViewRef {
  */
 const ScribeUpWidget = forwardRef<ScribeupWidgetViewRef, ScribeupWidgetViewProps>(
   ({ url, style }, ref) => {
-    const nativeRef = useRef(null);
+    const nativeRef = useRef<React.ElementRef<typeof ScribeupWidgetViewNative>>(null);
 
     useImperativeHandle(ref, () => ({
       reload: () => {
         const viewId = findNodeHandle(nativeRef.current);
         if (viewId) {
           if (Platform.OS === 'ios') {
-            UIManager.dispatchViewManagerCommand(viewId, 'reload', []);
+            NativeUIManager.dispatchViewManagerCommand(viewId, 'reload', []);
           } else {
-            UIManager.dispatchViewManagerCommand(viewId, UIManager.getViewManagerConfig(ComponentName).Commands.reload, []);
+            NativeUIManager.dispatchViewManagerCommand(viewId, NativeUIManager.getViewManagerConfig(ComponentName).Commands.reload, []);
           }
         }
       },
@@ -98,9 +109,9 @@ const ScribeUpWidget = forwardRef<ScribeupWidgetViewRef, ScribeupWidgetViewProps
         const viewId = findNodeHandle(nativeRef.current);
         if (viewId) {
           if (Platform.OS === 'ios') {
-            UIManager.dispatchViewManagerCommand(viewId, 'loadURL', [newUrl]);
+            NativeUIManager.dispatchViewManagerCommand(viewId, 'loadURL', [newUrl]);
           } else {
-            UIManager.dispatchViewManagerCommand(viewId, UIManager.getViewManagerConfig(ComponentName).Commands.loadURL, [newUrl]);
+            NativeUIManager.dispatchViewManagerCommand(viewId, NativeUIManager.getViewManagerConfig(ComponentName).Commands.loadURL, [newUrl]);
           }
         }
       },
